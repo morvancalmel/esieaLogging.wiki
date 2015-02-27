@@ -17,6 +17,8 @@ d’exécution d’un programme.
 
 # Les fonctions du framework de logging :
 	
+Le framework gère 3 priorités définies, DEBUG, INFO et ERROR, la fonction setLevel() permet d'ajouter des priorités.
+	
 Pour une configuration de messages de logs en Java :
 	
 Cette ligne d'instanciation est nécessaire pour configurer les messages de logs :
@@ -51,13 +53,14 @@ Contenu à titre d'exemple du fichier properties :
 	logger.fr.esiea.MaClasse.formater = esiea.projet.archlog.FormateurShowFormat
   	logger.fr.esiea.MaClasse.cible = esiea.projet.archlog.ConsoleCible
 
-# Comment ajouter un nouveau formateur ?
+### Comment ajouter un nouveau formateur ?
 * Il suffit de créer un layout sur le même modèle que celui proposé, en héritant de la superclasse FormateurFactory :
  
     ```public String getLayout(String namePackages_, String level_, String msg_);```
 
-# Comment ajouter une nouvelle cible ?
-* Il suffit de créer une cible sur le même modèle que celui proposé, en héritant de la superclasse CibleFactory :
+### Comment ajouter une nouvelle cible ?
+* Soit en utilisant la fonction setLevel, qui ajoutera une priorité personnalisée.
+* Soit en développant une cible sur le même modèle que celui proposé, en héritant de la superclasse CibleFactory :
 
     ```public String getPathFile();```
     
